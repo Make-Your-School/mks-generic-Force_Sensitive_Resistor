@@ -11,7 +11,7 @@ Je fester du drückst, desto heller leuchtet eine LED.
 ## Serieller Monitor
 
 - öffne den Seriellen Monitor
-- stelle die Geschwindigkeit auf 9600 ein
+- stelle die Geschwindigkeit auf 115200 ein
 - dort erscheint der gemessene Wert
 
 Weitere Informationen: [ladyada - FSR](http://www.ladyada.net/learn/sensors/fsr.html)
