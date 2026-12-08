@@ -1,37 +1,40 @@
 // minimal Beispiel für den Druck Sensor (FSR).
 // für eine Anleitung schaue in die readme.md Datei.
 
-// Anschluss:
-// - ein Ende des FSR an 5V, das andere an Analog Pin 0
-// - 10k Widerstand von Analog Pin 0 nach GND
-// - LED mit Vorwiderstand von Pin 11 nach GND
-//
 // basiert auf: www.ladyada.net/learn/sensors/fsr.html
 
-// der FSR ist an Analog Pin 0 angeschlossen
-int fsrAnalogPin = 0;
-// die LED ist an Pin 11 angeschlossen (PWM Pin)
-int LEDpin = 11;
-// gemessener Wert vom Spannungsteiler mit dem FSR
-int fsrReading;
-int LEDbrightness;
+// Analog Pin, an dem der Sensor angeschlossen ist
+const int sensorPin = A0;
+// Pin der LED (muss ein PWM Pin sein)
+const int ledPin = 11;
 
-void setup(void) {
-    // Ausgabe über den Seriellen Monitor
+void setup() {
+    delay(500);
     Serial.begin(115200);
-    pinMode(LEDpin, OUTPUT);
+    unsigned long startZeit = millis();
+    while ((!Serial) && ((millis() - startZeit) < 6000)) {
+        // warte bis der computer sich mit dem Arduino Seriell verbunden hat.
+        // oder mache nach über 6s warten ohne Verbindung weiter.
+        1;
+    }
+    delay(500);
+    Serial.println("Force_Sensitive_Resistor_minimal.ino");
+
+    pinMode(ledPin, OUTPUT);
 }
 
-void loop(void) {
-    fsrReading = analogRead(fsrAnalogPin);
-    Serial.print("Analog reading = ");
-    Serial.println(fsrReading);
+void loop() {
+    // analogRead liefert einen Wert von 0 bis 1023
+    int sensorWert = analogRead(sensorPin);
+    // die LED versteht nur Werte von 0 bis 255 - map rechnet den Wert um
+    int helligkeit = map(sensorWert, 0, 1023, 0, 255);
+    // analogWrite stellt die Helligkeit der LED ein
+    analogWrite(ledPin, helligkeit);
 
-    // analogRead liefert 0 bis 1023, analogWrite braucht 0 bis 255.
-    // map rechnet den Wert um.
-    LEDbrightness = map(fsrReading, 0, 1023, 0, 255);
-    // je fester du drückst, desto heller leuchtet die LED
-    analogWrite(LEDpin, LEDbrightness);
+    Serial.print("Sensor: ");
+    Serial.print(sensorWert);
+    Serial.print(" → Helligkeit: ");
+    Serial.println(helligkeit);
 
     delay(100);
 }
