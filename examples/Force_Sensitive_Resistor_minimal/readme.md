@@ -14,6 +14,11 @@ Je fester du drückst, desto heller leuchtet eine LED.
 
 - öffne den Seriellen Monitor
 - stelle die Geschwindigkeit auf 115200 ein
-- dort erscheinen der gemessene Wert und die Helligkeit der LED, z.B. `Sensor: 512 → Helligkeit: 127`
+- dort erscheinen der gemessene Wert und die Helligkeit der LED, z.B. `Sensor:512,Helligkeit:127`
+
+## Serieller Plotter
+
+Du kannst die Werte auch als Kurve ansehen: schließe den Seriellen Monitor und öffne in der
+Arduino IDE unter _Werkzeuge_ den _Seriellen Plotter_ (Geschwindigkeit 115200).
 
 Weitere Informationen: [ladyada - FSR](http://www.ladyada.net/learn/sensors/fsr.html)
