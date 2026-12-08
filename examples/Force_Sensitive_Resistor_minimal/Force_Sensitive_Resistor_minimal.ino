@@ -1,3 +1,5 @@
+// minimal Beispiel für den Druck Sensor (FSR).
+// für eine Anleitung schaue in die readme.md Datei.
 
 /* FSR testing sketch. 
  
