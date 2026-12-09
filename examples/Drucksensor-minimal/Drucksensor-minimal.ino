@@ -18,7 +18,7 @@ void setup() {
         1;
     }
     delay(500);
-    Serial.println("Force_Sensitive_Resistor_minimal.ino");
+    Serial.println("Drucksensor-minimal.ino");
 
     pinMode(ledPin, OUTPUT);
 }
