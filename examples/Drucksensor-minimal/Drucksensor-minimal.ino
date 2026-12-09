@@ -1,5 +1,6 @@
 // minimal Beispiel für den Druck Sensor (FSR).
 // für eine Anleitung schaue in die readme.md Datei.
+// Bauteil: mks-generic-Force_Sensitive_Resistor
 
 // basiert auf: www.ladyada.net/learn/sensors/fsr.html
 
